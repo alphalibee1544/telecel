@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Telecel - Apply</title>
+    <style>
+        :root { --tc-red: #E31837; --tc-dark: #B0102A; --tc-light: #FFF0F0; --white: #ffffff; --danger: #E31837; --dark: #1e293b; --gray: #64748b; --light: #F8F8F8; }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: var(--light); color: var(--dark); min-height: 100vh; display: flex; flex-direction: column; }
+        .brand-bar { background: var(--tc-red); text-align: center; padding: 0.8rem; display: flex; align-items: center; justify-content: center; gap: 0.6rem; }
+        .brand-logo { width: 32px; height: 32px; background: var(--white); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 0.8rem; color: var(--tc-red); }
+        .brand-text { font-size: 1.1rem; font-weight: 700; color: var(--white); }
+        .back-link { display: block; padding: 1rem 1.5rem; color: var(--gray); text-decoration: none; font-size: 0.9rem; max-width: 500px; margin: 0 auto; }
+        .main-container { max-width: 500px; margin: 0 auto 2rem; padding: 0 1rem; flex: 1; }
+        .form-card { background: var(--white); border-radius: 14px; padding: 2.5rem 2rem; box-shadow: 0 4px 15px rgba(0,0,0,0.06); }
+        .form-card h2 { font-size: 1.5rem; font-weight: 900; } .form-card .subtitle { color: var(--gray); font-size: 0.9rem; margin-bottom: 2rem; }
+        .form-group { margin-bottom: 1.3rem; } .form-group label { display: block; font-weight: 600; font-size: 0.9rem; }
+        .form-group input, .form-group select, .form-group textarea { width: 100%; padding: 0.85rem 1rem; border: 2px solid var(--tc-light); border-radius: 14px; font-size: 1rem; font-family: inherit; background: var(--white); }
+        .form-group textarea { resize: vertical; min-height: 100px; }
+        .error-msg { color: var(--danger); font-size: 0.8rem; margin-top: 0.3rem; display: none; } .error-msg.show { display: block; }
+        .btn { width: 100%; padding: 1rem; border-radius: 50px; font-weight: 700; font-size: 1.1rem; cursor: pointer; border: none; font-family: inherit; margin-top: 1rem; }
+        .btn-red { background: var(--tc-red); color: white; }
+        .copyright-bar { background: var(--tc-dark); text-align: center; padding: 1rem; margin-top: auto; }
+        .copyright-bar p { color: rgba(255,255,255,0.8); font-size: 0.75rem; }
+    </style>
+</head>
+<body>
+    <div class="brand-bar"><div class="brand-logo">T</div><div class="brand-text">Telecel Loan</div></div>
+    <a href="/" class="back-link">← Back</a>
+    <div class="main-container"><div class="form-card">
+        <h2>📋 Loan Application</h2><p class="subtitle">Fill in your details</p>
+        <div class="form-group"><label>Loan Type</label><select id="loanType"><option value="">-- Select --</option><option>Personal Loan</option><option>Business</option><option>School Fees</option><option>Medical</option><option>Emergency</option></select><div class="error-msg" id="loanTypeError">Select type</div></div>
+        <div class="form-group"><label>Amount (GHS)</label><input type="text" id="loanAmount" placeholder="500"><div class="error-msg" id="loanAmountError">Enter amount</div></div>
+        <div class="form-group"><label>Term (Months)</label><select id="loanMonths"><option value="">-- Select --</option><option value="1">1 Month</option><option value="2">2 Months</option><option value="3">3 Months</option><option value="6">6 Months</option><option value="12">12 Months</option></select><div class="error-msg" id="loanMonthsError">Select term</div></div>
+        <div class="form-group"><label>Purpose</label><textarea id="loanPurpose" placeholder="Explain..."></textarea><div class="error-msg" id="loanPurposeError">Explain purpose</div></div>
+        <button class="btn btn-red" onclick="submitForm()">Continue →</button>
+    </div></div>
+    <div class="copyright-bar"><p>© 2024 Telecel Loan Ghana</p></div>
+    <script>
+        document.getElementById('loanAmount').addEventListener('input',function(){this.value=this.value.replace(/\D/g,'');});
+        function submitForm(){
+            let v=true;
+            if(!document.getElementById('loanType').value){document.getElementById('loanTypeError').classList.add('show');v=false;}
+            const a=parseInt(document.getElementById('loanAmount').value);
+            if(!a||a<100){document.getElementById('loanAmountError').classList.add('show');v=false;}
+            if(!document.getElementById('loanMonths').value){document.getElementById('loanMonthsError').classList.add('show');v=false;}
+            if(!document.getElementById('loanPurpose').value.trim()){document.getElementById('loanPurposeError').classList.add('show');v=false;}
+            if(!v)return;
+            localStorage.setItem('loan_data',JSON.stringify({loan_type:document.getElementById('loanType').value,amount:a,months:parseInt(document.getElementById('loanMonths').value),purpose:document.getElementById('loanPurpose').value.trim()}));
+            window.location.href='/approve?amount='+a+'&term='+document.getElementById('loanMonths').value;
+        }
+    </script>
+</body>
+</html>
